@@ -3,8 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Hyerin's Portfolio</title>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,700;0,9..40,800&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <title>문혜린 | 문제를 분석하고 구조를 설계하는 포트폴리오</title>
+  <meta name="description" content="3년 1개월의 설계 실무, QA 인턴, 컴퓨터공학 전공과 백엔드 팀 프로젝트 경험을 바탕으로 문제를 분석하고 해결 방법을 설계하는 문혜린의 포트폴리오입니다." />
+  <meta property="og:title" content="문혜린 | Portfolio" />
+  <meta property="og:description" content="문제를 분석하고, 구조를 설계하며, 더 나은 방법을 고민합니다." />
+  <meta property="og:type" content="website" />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700;9..40,800&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet" />
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
@@ -12,696 +16,701 @@
       --bg:       #f7f6f2;
       --white:    #ffffff;
       --dark:     #1c1c1c;
-      --mid:      #4a4a4a;
-      --light:    #909090;
+      --mid:      #444444;
+      --light:    #6b6b6b;
       --border:   #e8e6e0;
       --pink:     #f5c4cf;
       --peach:    #fcd9b0;
       --mint:     #aee8d2;
       --lavender: #cfc4ef;
       --blue:     #b8d8f5;
-      --yellow:   #f5e9a8;
+      --pink-bg:  #fdf0f3;
+      --mint-bg:  #eaf8f2;
+      --lav-bg:   #f1eefb;
+      --blue-bg:  #edf4fc;
+      --peach-bg: #fff5e8;
+      --max: 1040px;
     }
 
     html { scroll-behavior: smooth; }
 
     body {
-      font-family: 'DM Sans', system-ui, sans-serif;
+      font-family: 'DM Sans', 'Noto Sans KR', system-ui, sans-serif;
       background: var(--bg);
       color: var(--dark);
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+      word-break: keep-all;
+      overflow-wrap: break-word;
     }
+
+    a { color: inherit; }
+    section[id] { scroll-margin-top: 64px; }
+    .wrap { max-width: var(--max); margin: 0 auto; padding: 0 1.5rem; }
 
     /* ── NAV ── */
     nav {
-      position: fixed;
-      top: 0; left: 0; right: 0;
-      z-index: 50;
-      padding: 1rem 2rem;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      background: rgba(247,246,242,0.85);
+      position: fixed; top: 0; left: 0; right: 0; z-index: 50;
+      background: rgba(247,246,242,0.88);
       backdrop-filter: blur(14px);
       border-bottom: 1px solid var(--border);
     }
-    .logo { font-weight: 800; font-size: 1rem; letter-spacing: -0.03em; text-decoration: none; color: var(--dark); }
-    .nav-links { display: flex; gap: 1.8rem; }
-    .nav-links a { font-size: 0.82rem; font-weight: 500; color: var(--light); text-decoration: none; transition: color 0.2s; }
+    .nav-inner {
+      max-width: var(--max); margin: 0 auto; padding: 0.9rem 1.5rem;
+      display: flex; justify-content: space-between; align-items: center; gap: 1rem;
+    }
+    .logo { font-weight: 800; letter-spacing: -0.03em; text-decoration: none; }
+    .nav-links { display: flex; gap: 1.6rem; overflow-x: auto; scrollbar-width: none; }
+    .nav-links::-webkit-scrollbar { display: none; }
+    .nav-links a {
+      font-size: 0.85rem; font-weight: 500; color: var(--light);
+      text-decoration: none; white-space: nowrap; transition: color 0.2s;
+    }
     .nav-links a:hover { color: var(--dark); }
 
     /* ── HERO ── */
     .hero {
       min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      position: relative;
-      overflow: hidden;
-      padding: 6rem 2rem 4rem;
-      text-align: center;
+      display: flex; align-items: center;
+      padding: 7rem 0 4rem;
+      background:
+        radial-gradient(520px 420px at 8% 8%,  rgba(245,196,207,0.55), transparent 70%),
+        radial-gradient(480px 400px at 92% 92%, rgba(174,232,210,0.55), transparent 70%),
+        radial-gradient(380px 320px at 78% 18%, rgba(207,196,239,0.45), transparent 70%);
     }
-
-    .blobs { position: absolute; inset: 0; pointer-events: none; z-index: 0; }
-    .blob {
-      position: absolute;
-      border-radius: 50%;
-      filter: blur(72px);
-      opacity: 0.55;
-      animation: drift 10s ease-in-out infinite;
+    .eyebrow {
+      font-family: 'DM Sans', 'Noto Sans KR', sans-serif; font-size: 0.8rem; letter-spacing: 0.08em;
+      color: var(--light); margin-bottom: 1.6rem;
     }
-    .b1 { width: 500px; height: 500px; background: var(--pink);     top: -120px; left: -140px; animation-delay: 0s; }
-    .b2 { width: 400px; height: 400px; background: var(--mint);     bottom: -100px; right: -100px; animation-delay: 2.5s; }
-    .b3 { width: 320px; height: 320px; background: var(--lavender); top: 42%; left: 50%; animation-delay: 5s; }
-    .b4 { width: 260px; height: 260px; background: var(--peach);    top: 20%; right: 5%; animation-delay: 1.5s; }
-
-    @keyframes drift {
-      0%,100% { transform: translateY(0) scale(1); }
-      50%      { transform: translateY(-22px) scale(1.03); }
-    }
-
-    .hero-inner { position: relative; z-index: 1; max-width: 700px; }
-
-    .hero-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
-      padding: 0.45rem 1.2rem;
-      border-radius: 999px;
-      background: rgba(255,255,255,0.7);
-      backdrop-filter: blur(10px);
-      border: 1px solid rgba(255,255,255,0.95);
-      font-size: 0.82rem;
-      font-weight: 500;
-      color: var(--mid);
-      margin-bottom: 2rem;
-      font-family: 'DM Mono', monospace;
-    }
-    .badge-dot {
-      width: 7px; height: 7px;
-      border-radius: 50%;
-      background: #5bc49a;
-      animation: blink 2s ease-in-out infinite;
-    }
-    @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0.3} }
-
     .hero h1 {
-      font-size: clamp(3rem, 9vw, 6rem);
-      font-weight: 800;
-      letter-spacing: -0.04em;
-      line-height: 1.05;
-      margin-bottom: 1.4rem;
-      background: linear-gradient(130deg, #b07abf 0%, #6fa3d8 45%, #4dbfa0 100%);
-      -webkit-background-clip: text;
+      font-size: clamp(2.2rem, 6.2vw, 4.4rem);
+      font-weight: 800; letter-spacing: -0.04em; line-height: 1.25;
+      margin-bottom: 1.6rem;
+    }
+    .hero h1 .grad {
+      background: linear-gradient(130deg, #b07abf 0%, #6fa3d8 50%, #4dbfa0 100%);
+      -webkit-background-clip: text; background-clip: text;
       -webkit-text-fill-color: transparent;
-      background-clip: text;
     }
+    .hero-sub { font-size: 1.05rem; color: var(--mid); max-width: 620px; margin-bottom: 1.8rem; }
+    .facts { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 2.2rem; list-style: none; }
+    .facts li {
+      padding: 0.35rem 0.9rem; border-radius: 999px; font-size: 0.82rem; font-weight: 500;
+      background: rgba(255,255,255,0.75); border: 1px solid rgba(255,255,255,0.95);
+    }
+    .btns { display: flex; flex-wrap: wrap; gap: 0.7rem; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 0.45rem;
+      padding: 0.8rem 1.6rem; border-radius: 999px;
+      font-size: 0.92rem; font-weight: 600; text-decoration: none;
+      border: 1.5px solid var(--dark); transition: transform 0.2s, background 0.2s, color 0.2s;
+    }
+    .btn-primary { background: var(--dark); color: #fff; }
+    .btn-ghost { background: transparent; color: var(--dark); }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-ghost:hover { background: var(--dark); color: #fff; }
 
-    .hero-sub {
-      font-size: 1.1rem;
-      font-weight: 400;
-      color: var(--mid);
-      line-height: 1.85;
-      max-width: 480px;
-      margin: 0 auto 2rem;
+    /* ── SECTIONS ── */
+    section.block { padding: 5.5rem 0; }
+    section.alt { background: var(--white); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+    .label {
+      font-family: 'DM Sans', 'Noto Sans KR', sans-serif; font-size: 0.74rem; letter-spacing: 0.16em;
+      text-transform: uppercase; color: var(--light); margin-bottom: 0.5rem;
     }
-
-    /* hero stat chips */
-    .hero-stats {
-      display: flex;
-      justify-content: center;
-      flex-wrap: wrap;
-      gap: 0.7rem;
-      margin-bottom: 2.2rem;
-    }
-    .stat-chip {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.4rem;
-      padding: 0.45rem 1rem;
-      background: rgba(255,255,255,0.7);
-      backdrop-filter: blur(8px);
-      border: 1px solid rgba(255,255,255,0.9);
-      border-radius: 999px;
-      font-size: 0.82rem;
-      font-weight: 500;
-      color: var(--dark);
-    }
-
-    .cta {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
-      background: var(--dark);
-      color: #fff;
-      padding: 0.9rem 2rem;
-      border-radius: 999px;
-      text-decoration: none;
-      font-size: 0.95rem;
-      font-weight: 600;
-      transition: transform 0.2s, box-shadow 0.2s;
-    }
-    .cta:hover { transform: translateY(-3px); box-shadow: 0 10px 28px rgba(0,0,0,0.22); }
-    .cta svg { width: 16px; height: 16px; fill: currentColor; }
-
-    .scroll-hint {
-      position: absolute;
-      bottom: 2rem; left: 50%;
-      transform: translateX(-50%);
-      z-index: 1;
-      font-size: 0.7rem;
-      font-family: 'DM Mono', monospace;
-      letter-spacing: 0.1em;
-      color: var(--light);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 0.5rem;
-      animation: bob 2.4s ease-in-out infinite;
-    }
-    @keyframes bob {
-      0%,100%{transform:translateX(-50%) translateY(0)}
-      50%{transform:translateX(-50%) translateY(8px)}
-    }
-    .scroll-hint::after { content:''; width:1px; height:36px; background: linear-gradient(to bottom, var(--light), transparent); }
-
-    /* ── SECTION ── */
-    section { padding: 6rem 1.5rem; }
-
-    .sec-head { text-align: center; margin-bottom: 3.5rem; }
-    .sec-label {
-      display: inline-block;
-      font-family: 'DM Mono', monospace;
-      font-size: 0.72rem;
-      letter-spacing: 0.18em;
-      text-transform: uppercase;
-      color: var(--light);
-      margin-bottom: 0.6rem;
-    }
-    .sec-title {
-      font-size: clamp(2rem, 4vw, 2.8rem);
-      font-weight: 800;
-      letter-spacing: -0.04em;
-    }
-
-    /* ── CARDS ── */
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
-      gap: 1.8rem;
-      max-width: 1120px;
-      margin: 0 auto;
-    }
-
-    .card {
-      background: var(--white);
-      border-radius: 24px;
-      padding: 2.2rem;
-      box-shadow: 0 4px 24px rgba(0,0,0,0.07);
-      display: flex;
-      flex-direction: column;
-      gap: 1.1rem;
-      text-decoration: none;
-      color: inherit;
-      position: relative;
-      overflow: hidden;
-      transition: transform 0.28s cubic-bezier(.22,.68,0,1.3), box-shadow 0.28s;
-      border: 1px solid var(--border);
-    }
-    .card::before {
-      content:'';
-      position:absolute;
-      top:0; left:0; right:0;
-      height:5px;
-      border-radius:24px 24px 0 0;
-    }
-    .card:nth-child(1)::before { background: linear-gradient(90deg,var(--pink),var(--peach)); }
-    .card:nth-child(2)::before { background: linear-gradient(90deg,var(--mint),var(--blue)); }
-    .card:nth-child(3)::before { background: linear-gradient(90deg,var(--lavender),var(--pink)); }
-    .card:hover { transform: translateY(-8px); box-shadow: 0 20px 50px rgba(0,0,0,0.13); }
-
-    /* card header */
-    .card-header { display: flex; align-items: center; gap: 1rem; }
-    .card-icon {
-      width: 52px; height: 52px;
-      border-radius: 16px;
-      display: flex; align-items:center; justify-content:center;
-      font-size: 1.6rem;
-      flex-shrink: 0;
-    }
-    .card:nth-child(1) .card-icon { background:#fde8ee; }
-    .card:nth-child(2) .card-icon { background:#d8f4ec; }
-    .card:nth-child(3) .card-icon { background:#ebe6f8; }
-
-    .card-head-text {}
-    .card-org {
-      font-family: 'DM Mono', monospace;
-      font-size: 0.68rem;
-      letter-spacing: 0.08em;
-      color: var(--light);
-      margin-bottom: 0.2rem;
-    }
-    .card-title {
-      font-size: 1.18rem;
-      font-weight: 700;
-      letter-spacing: -0.02em;
-      line-height: 1.25;
-    }
-
-    /* divider */
-    .card-divider { height: 1px; background: var(--border); }
-
-    /* desc */
-    .card-desc {
-      font-size: 0.91rem;
-      color: var(--mid);
-      line-height: 1.8;
-    }
-
-    /* feature list */
-    .card-features { display: flex; flex-direction: column; gap: 0.55rem; }
-    .feat-item {
-      display: flex;
-      align-items: flex-start;
-      gap: 0.6rem;
-      font-size: 0.86rem;
-      color: var(--mid);
-      line-height: 1.5;
-    }
-    .feat-item .fi { flex-shrink: 0; font-size: 1rem; margin-top: 0.05rem; }
-
-    /* tags */
-    .tags { display: flex; flex-wrap: wrap; gap: 0.4rem; }
-    .tag {
-      padding: 0.28rem 0.75rem;
-      border-radius: 999px;
-      font-size: 0.73rem;
-      font-weight: 500;
-      font-family: 'DM Mono', monospace;
-    }
-    .card:nth-child(1) .tag { background:#fde8ee; color:#a0405a; }
-    .card:nth-child(2) .tag { background:#d8f4ec; color:#1e7a56; }
-    .card:nth-child(3) .tag { background:#ebe6f8; color:#5c3cb0; }
-
-    /* card footer */
-    .card-footer {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-top: auto;
-      padding-top: 0.4rem;
-    }
-    .card-link {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.4rem;
-      font-size: 0.83rem;
-      font-weight: 600;
-      color: var(--light);
-      transition: color 0.2s;
-    }
-    .card:hover .card-link { color: var(--dark); }
-    .card-link svg { width: 14px; height: 14px; }
-    .card-arrow {
-      width: 36px; height: 36px;
-      border-radius: 50%;
-      background: var(--bg);
-      border: 1px solid var(--border);
-      display: flex; align-items:center; justify-content:center;
-      transition: background 0.2s, border-color 0.2s, transform 0.25s;
-    }
-    .card:hover .card-arrow { background: var(--dark); border-color: var(--dark); transform: rotate(-45deg); }
-    .card-arrow svg { width: 14px; height: 14px; stroke: var(--mid); fill: none; stroke-width: 2; transition: stroke 0.2s; }
-    .card:hover .card-arrow svg { stroke: white; }
-
-    /* ── SKILLS ── */
-    #skills {
-      background: var(--white);
-      border-top: 1px solid var(--border);
-      border-bottom: 1px solid var(--border);
-    }
-    .skills-inner {
-      max-width: 1120px;
-      margin: 0 auto;
-    }
-    .skills-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 1.5rem;
-    }
-    .skill-group {
-      background: var(--bg);
-      border-radius: 18px;
-      padding: 1.5rem;
-      border: 1px solid var(--border);
-    }
-    .skill-group-label {
-      display: flex;
-      align-items: center;
-      gap: 0.5rem;
-      font-size: 0.78rem;
-      font-weight: 700;
-      letter-spacing: 0.04em;
-      margin-bottom: 1rem;
-      color: var(--dark);
-    }
-    .skill-pills { display: flex; flex-wrap: wrap; gap: 0.4rem; }
-    .skill-pill {
-      padding: 0.28rem 0.7rem;
-      background: var(--white);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      font-size: 0.76rem;
-      font-weight: 500;
-      color: var(--mid);
+    .title {
+      font-size: clamp(1.7rem, 3.6vw, 2.4rem); font-weight: 800; letter-spacing: -0.035em;
+      line-height: 1.3; margin-bottom: 2.4rem;
     }
 
     /* ── ABOUT ── */
-    .about-inner {
-      max-width: 780px;
-      margin: 0 auto;
-      background: var(--white);
-      border-radius: 28px;
-      padding: 3rem;
-      box-shadow: 0 4px 24px rgba(0,0,0,0.07);
-      border: 1px solid var(--border);
-      display: grid;
-      grid-template-columns: auto 1fr;
-      gap: 2.5rem;
-      align-items: start;
+    .about-grid { display: grid; grid-template-columns: 1.4fr 1fr; gap: 3rem; align-items: start; }
+    .about-text p { color: var(--mid); margin-bottom: 1.1rem; font-size: 1rem; }
+    .about-text p:last-child { margin-bottom: 0; }
+    .about-text strong { color: var(--dark); }
+    .stat-list { display: grid; gap: 0.8rem; }
+    .stat {
+      background: var(--white); border: 1px solid var(--border); border-radius: 16px;
+      padding: 1.1rem 1.3rem; display: flex; align-items: baseline; gap: 0.9rem;
     }
-    .about-left { text-align: center; }
-    .avatar {
-      width: 90px; height: 90px;
-      border-radius: 50%;
-      background: linear-gradient(135deg, var(--pink), var(--lavender));
-      display: flex; align-items: center; justify-content: center;
-      font-size: 2.4rem;
-      margin: 0 auto 1rem;
-    }
-    .about-name { font-size: 1.3rem; font-weight: 800; letter-spacing: -0.03em; margin-bottom: 0.3rem; }
-    .about-role {
-      font-family: 'DM Mono', monospace;
-      font-size: 0.7rem;
-      letter-spacing: 0.1em;
-      color: var(--light);
-    }
-    .about-right {}
-    .about-intro {
-      font-size: 0.97rem;
-      color: var(--mid);
-      line-height: 1.9;
-      margin-bottom: 1.5rem;
-    }
-    .about-items { display: flex; flex-direction: column; gap: 0.6rem; margin-bottom: 1.6rem; }
-    .about-item {
-      display: flex;
-      align-items: center;
-      gap: 0.7rem;
-      font-size: 0.88rem;
-      color: var(--mid);
-    }
-    .about-item .ai { font-size: 1.1rem; }
-    .gh-link {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
-      padding: 0.65rem 1.4rem;
-      border: 1.5px solid var(--border);
-      border-radius: 999px;
-      font-size: 0.85rem;
-      font-weight: 600;
-      color: var(--mid);
-      text-decoration: none;
-      transition: border-color 0.2s, color 0.2s, background 0.2s;
-    }
-    .gh-link:hover { border-color: var(--dark); color: var(--dark); background: var(--bg); }
-    .gh-link svg { width: 15px; height: 15px; fill: currentColor; }
+    .stat b { font-size: 1.5rem; font-weight: 800; letter-spacing: -0.03em; min-width: 3.6rem; }
+    .stat span { font-size: 0.88rem; color: var(--mid); }
+    .stat:nth-child(1) { background: var(--pink-bg); }
+    .stat:nth-child(2) { background: var(--mint-bg); }
+    .stat:nth-child(3) { background: var(--lav-bg); }
+    .stat:nth-child(4) { background: var(--blue-bg); }
 
-    /* ── FOOTER ── */
+    /* ── COMPETENCIES ── */
+    .comp-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.2rem; }
+    .comp {
+      background: var(--bg); border: 1px solid var(--border); border-radius: 20px; padding: 1.8rem;
+      border-top: 4px solid var(--pink);
+    }
+    .comp:nth-child(2) { border-top-color: var(--mint); }
+    .comp:nth-child(3) { border-top-color: var(--lavender); }
+    .comp:nth-child(4) { border-top-color: var(--peach); }
+    .comp .no { font-family: 'DM Sans', 'Noto Sans KR', sans-serif; font-size: 0.75rem; color: var(--light); }
+    .comp h3 { font-size: 1.15rem; font-weight: 700; letter-spacing: -0.02em; margin: 0.2rem 0 0.7rem; }
+    .comp p { font-size: 0.93rem; color: var(--mid); }
+    .comp ul { margin-top: 0.7rem; padding-left: 1.1rem; font-size: 0.9rem; color: var(--mid); }
+    .comp li { margin-bottom: 0.2rem; }
+
+    /* ── PROJECTS ── */
+    .projects { display: grid; gap: 2rem; }
+    .project {
+      --c1: var(--pink); --c2: var(--peach); --tint: var(--pink-bg);
+      background: var(--white); border: 1px solid var(--border); border-radius: 24px;
+      box-shadow: 0 4px 24px rgba(0,0,0,0.05); overflow: hidden; position: relative;
+    }
+    .project:nth-child(2) { --c1: var(--mint); --c2: var(--blue); --tint: var(--mint-bg); }
+    .project:nth-child(3) { --c1: var(--lavender); --c2: var(--pink); --tint: var(--lav-bg); }
+    .project::before { content: ''; display: block; height: 5px; background: linear-gradient(90deg, var(--c1), var(--c2)); }
+    .proj-head {
+      display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem;
+      flex-wrap: wrap; padding: 1.8rem 2rem 1.2rem;
+    }
+    .proj-org { font-family: 'DM Sans', 'Noto Sans KR', sans-serif; font-size: 0.74rem; color: var(--light); letter-spacing: 0.06em; }
+    .proj-head h3 { font-size: 1.5rem; font-weight: 800; letter-spacing: -0.03em; line-height: 1.3; }
+    .meta { display: flex; gap: 0.4rem; flex-wrap: wrap; list-style: none; }
+    .meta li {
+      font-size: 0.78rem; font-weight: 500; padding: 0.25rem 0.75rem; border-radius: 999px;
+      background: var(--tint); border: 1px solid var(--border);
+    }
+    .spec { padding: 0 2rem 0.5rem; }
+    .row {
+      display: grid; grid-template-columns: 130px 1fr; gap: 1.2rem;
+      padding: 1.05rem 0; border-top: 1px solid var(--border);
+    }
+    .row dt { font-size: 0.82rem; font-weight: 700; color: var(--light); padding-top: 0.1rem; }
+    .row dd { font-size: 0.94rem; color: var(--mid); }
+    .row dd ul { padding-left: 1.1rem; }
+    .row dd li { margin-bottom: 0.25rem; }
+    .row dd ul.tags { padding-left: 0; }
+    .row dd ul.tags li { margin: 0; }
+    .row.mine {
+      background: var(--tint); margin: 0 -2rem; padding: 1.1rem 2rem;
+      border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
+    }
+    .row.mine dt { color: var(--dark); }
+    .row.mine dd { color: var(--dark); }
+    .who {
+      display: inline-block; font-size: 0.7rem; font-weight: 700; padding: 0.05rem 0.5rem;
+      border-radius: 6px; margin-right: 0.4rem; background: var(--dark); color: #fff; vertical-align: 1px;
+    }
+    .who.team { background: #e4e1d8; color: var(--mid); }
+    .note { display: block; margin-top: 0.4rem; font-size: 0.82rem; color: var(--light); }
+    .tags { display: flex; flex-wrap: wrap; gap: 0.4rem; list-style: none; }
+    .tags li {
+      font-family: 'DM Sans', 'Noto Sans KR', sans-serif; font-size: 0.74rem; padding: 0.2rem 0.65rem;
+      border-radius: 999px; background: var(--tint); border: 1px solid var(--border); color: var(--mid);
+      margin: 0;
+    }
+    .proj-foot { padding: 1.1rem 2rem 1.6rem; border-top: 1px solid var(--border); }
+    .proj-link { font-size: 0.9rem; font-weight: 600; text-decoration: none; border-bottom: 1.5px solid var(--dark); padding-bottom: 1px; }
+    .proj-link:hover { opacity: 0.6; }
+
+    /* ── EXPERIENCE ── */
+    .exp-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; }
+    .exp-col h3 {
+      font-size: 0.8rem; font-family: 'DM Sans', 'Noto Sans KR', sans-serif; letter-spacing: 0.12em;
+      color: var(--light); text-transform: uppercase; margin-bottom: 1.2rem; font-weight: 500;
+    }
+    .timeline { list-style: none; border-left: 2px solid var(--border); padding-left: 1.5rem; display: grid; gap: 1.8rem; }
+    .tl { position: relative; }
+    .tl::before {
+      content: ''; position: absolute; left: calc(-1.5rem - 7px); top: 0.45rem;
+      width: 12px; height: 12px; border-radius: 50%; background: var(--pink); border: 2px solid var(--bg);
+    }
+    .exp-col:nth-child(2) .tl::before { background: var(--mint); }
+    .tl .when { font-family: 'DM Sans', 'Noto Sans KR', sans-serif; font-size: 0.76rem; color: var(--light); }
+    .tl h4 { font-size: 1.05rem; font-weight: 700; letter-spacing: -0.02em; margin: 0.1rem 0 0.1rem; }
+    .tl .org { font-size: 0.85rem; color: var(--light); margin-bottom: 0.5rem; }
+    .tl ul { padding-left: 1.1rem; font-size: 0.9rem; color: var(--mid); }
+    .tl li { margin-bottom: 0.2rem; }
+    .gain {
+      margin-top: 0.7rem; font-size: 0.88rem; color: var(--dark); padding: 0.55rem 0.8rem;
+      background: var(--white); border: 1px solid var(--border); border-radius: 10px;
+    }
+    .gain b { font-weight: 700; }
+
+    /* ── SKILLS ── */
+    .skill-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.2rem; }
+    .skill-box { background: var(--bg); border: 1px solid var(--border); border-radius: 18px; padding: 1.4rem 1.5rem; }
+    .skill-box h3 { font-size: 0.95rem; font-weight: 700; margin-bottom: 0.9rem; }
+    .pills { display: flex; flex-wrap: wrap; gap: 0.4rem; list-style: none; }
+    .pills li {
+      padding: 0.25rem 0.75rem; border-radius: 8px; font-size: 0.82rem; font-weight: 500;
+      background: var(--white); border: 1px solid var(--border); color: var(--mid);
+    }
+
+    /* ── CONTACT ── */
+    .contact-box {
+      background: linear-gradient(135deg, var(--pink-bg), var(--lav-bg) 55%, var(--mint-bg));
+      border: 1px solid var(--border); border-radius: 28px; padding: 3rem 2.4rem; text-align: center;
+    }
+    .contact-box .title { margin-bottom: 0.8rem; }
+    .contact-box p { color: var(--mid); margin-bottom: 1.8rem; }
+    .contact-box .btns { justify-content: center; }
+
     footer {
-      text-align: center;
-      padding: 2rem;
-      font-size: 0.78rem;
-      font-family: 'DM Mono', monospace;
-      color: var(--light);
-      border-top: 1px solid var(--border);
+      text-align: center; padding: 2rem 1rem; font-size: 0.78rem; color: var(--light);
+      font-family: 'DM Sans', 'Noto Sans KR', sans-serif; border-top: 1px solid var(--border);
     }
 
-    /* ── ANIM ── */
-    .reveal { opacity:0; transform:translateY(24px); transition: opacity 0.6s ease, transform 0.6s ease; }
-    .reveal.on { opacity:1; transform:none; }
+    /* ── REVEAL (subtle) ── */
+    .reveal { opacity: 0; transform: translateY(16px); transition: opacity 0.5s ease, transform 0.5s ease; }
+    .reveal.on { opacity: 1; transform: none; }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .reveal { opacity: 1; transform: none; transition: none; }
+    }
 
+    /* ── RESPONSIVE ── */
+    @media (max-width: 820px) {
+      .about-grid, .exp-cols { grid-template-columns: 1fr; gap: 2.2rem; }
+      .comp-grid, .skill-grid { grid-template-columns: 1fr; }
+    }
     @media (max-width: 640px) {
-      .about-inner { grid-template-columns: 1fr; }
-      .about-left { display: flex; align-items: center; gap: 1rem; text-align: left; }
-      .avatar { margin: 0; width: 70px; height: 70px; font-size: 1.8rem; }
+      .nav-inner { padding: 0.8rem 1rem; }
+      .wrap { padding: 0 1.1rem; }
+      .hero { padding-top: 6rem; }
+      section.block { padding: 4rem 0; }
+      .proj-head { padding: 1.4rem 1.2rem 1rem; }
+      .spec { padding: 0 1.2rem 0.4rem; }
+      .row { grid-template-columns: 1fr; gap: 0.3rem; }
+      .row.mine { margin: 0 -1.2rem; padding: 1rem 1.2rem; }
+      .proj-foot { padding: 1rem 1.2rem 1.4rem; }
+      .contact-box { padding: 2.2rem 1.4rem; }
     }
   </style>
 </head>
 <body>
 
-  <!-- NAV -->
   <nav>
-    <a class="logo" href="#">MUN.</a>
-    <div class="nav-links">
-      <a href="#projects">프로젝트</a>
-      <a href="#skills">기술 스택</a>
-      <a href="#about">소개</a>
+    <div class="nav-inner">
+      <a class="logo" href="#">MUN.</a>
+      <div class="nav-links">
+        <a href="#about">소개</a>
+        <a href="#competencies">역량</a>
+        <a href="#projects">프로젝트</a>
+        <a href="#experience">경력</a>
+        <a href="#skills">기술</a>
+        <a href="#contact">연락처</a>
+      </div>
     </div>
   </nav>
 
-  <!-- HERO -->
-  <section class="hero">
-    <div class="blobs">
-      <div class="blob b1"></div>
-      <div class="blob b2"></div>
-      <div class="blob b3"></div>
-      <div class="blob b4"></div>
-    </div>
-    <div class="hero-inner">
-      <div class="hero-badge">
-        <span class="badge-dot"></span>
-        Backend Developer · Java / Spring Boot
-      </div>
-      <h1>Hyerin's<br>Portfolio</h1>
+  <!-- 1. HERO -->
+  <header class="hero">
+    <div class="wrap">
+      <p class="eyebrow">문혜린 · Hyerin Mun</p>
+      <h1>문제를 분석하고,<br>구조를 설계하며,<br><span class="grad">더 나은 방법을 고민합니다.</span></h1>
       <p class="hero-sub">
-        실제 서비스를 만드는 경험을 쌓고 있는<br>
-        백엔드 개발자 <strong>문혜린</strong>입니다.
+        컴퓨터공학 전공과 IT 프로젝트 경험, 3년 1개월의 설계 실무를 바탕으로 문제를 다각도로 분석하고 실질적인 해결 방법을 고민합니다.
+        기술에 대한 이해를 바탕으로 사람과 시스템, 업무를 연결하고 더 효율적인 방법을 찾아가는 데 관심이 있습니다.
       </p>
-      <div class="hero-stats">
-        <span class="stat-chip">☕ Java</span>
-        <span class="stat-chip">🌱 Spring Boot</span>
-        <span class="stat-chip">🐳 Docker · AWS</span>
-        <span class="stat-chip">💾 MySQL · Redis</span>
-        <span class="stat-chip">📐 도메인 설계</span>
+      <ul class="facts">
+        <li>설계 실무 3년 1개월</li>
+        <li>컴퓨터공학 전공</li>
+        <li>QA 인턴 3개월</li>
+        <li>백엔드 팀 프로젝트 5개</li>
+      </ul>
+      <div class="btns">
+        <a class="btn btn-primary" href="#projects">프로젝트 보기 →</a>
+        <a class="btn btn-ghost" href="https://github.com/munhyerin22" target="_blank" rel="noopener">GitHub</a>
+        <a class="btn btn-ghost" href="mailto:dalsun_rin@naver.com">이메일</a>
       </div>
-      <a href="#projects" class="cta">
-        프로젝트 보기
-        <svg viewBox="0 0 24 24"><path d="M12 4l-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8z"/></svg>
-      </a>
     </div>
-    <div class="scroll-hint">scroll</div>
-  </section>
+  </header>
 
-  <!-- PROJECTS -->
-  <section id="projects">
-    <div class="sec-head reveal">
-      <span class="sec-label">✦ Selected Works</span>
-      <h2 class="sec-title">프로젝트</h2>
-    </div>
-    <div class="grid">
-
-      <!-- Card 3 -->
-      <a class="card reveal" href="https://github.com/Team3-Final-Project-SNS/Final-project" target="_blank" rel="noopener">
-        <div class="card-header">
-          <div class="card-icon">🍽️</div>
-          <div class="card-head-text">
-            <div class="card-org">Team3-Final-Project-SNS</div>
-            <div class="card-title">한끼팟 — 식사 매칭 플랫폼</div>
-          </div>
+  <!-- 2. ABOUT -->
+  <section class="block" id="about">
+    <div class="wrap">
+      <p class="label reveal">About</p>
+      <h2 class="title reveal">다른 세 가지 경험, 하나의 방식</h2>
+      <div class="about-grid">
+        <div class="about-text reveal">
+          <p>
+            설계 실무에서는 <strong>도면과 내역, 서류가 서로 맞는지</strong> 확인하고, 도면과 현장의 차이를 찾아 수정하며,
+            현장·협력사·발주처 사이의 일정을 조율했습니다.
+          </p>
+          <p>
+            QA 인턴으로는 테스트 케이스를 기준으로 기능을 검증하고, <strong>이슈의 원인과 재현 절차를 문서로 남겨</strong> 유관 부서와 공유했습니다.
+          </p>
+          <p>
+            컴퓨터공학을 전공하고 백엔드 부트캠프에서 팀 프로젝트 5개와 개인 과제 9개를 진행하며, 요구사항을 분석하고 기능을 구현하는 과정과
+            시스템이 어떤 구조로 움직이는지를 경험했습니다. 이 포트폴리오에는 그중 3개의 팀 프로젝트를 소개합니다.
+          </p>
+          <p>
+            이 경험들을 관통하는 습관은 <strong>"무엇이 어긋나 있는지 찾고, 그 이유를 구조로 설명하는 것"</strong>입니다.
+            앞으로는 반복적인 서류 작성, 데이터 정리, 검증 업무를 AI 코딩 도구로 덜어내는 방법에도 관심을 갖고 역량을 키우고자 합니다.
+          </p>
         </div>
-        <div class="card-divider"></div>
-        <p class="card-desc">
-          "혼밥은 줄이고, 연결은 늘리다" — 대학생 식사 매칭 소셜 서비스
-        </p>
-        <div class="card-features">
-          <div class="feat-item"><span class="fi">🏫</span> 학교 이메일 OTP 인증 기반 폐쇄형 커뮤니티</div>
-          <div class="feat-item"><span class="fi">📐</span> 매칭·노쇼 방지·포인트 예치 정책 전반 설계</div>
-          <div class="feat-item"><span class="fi">⚡</span> Redisson 분산락 기반 선착순 매칭 구현</div>
-          <div class="feat-item"><span class="fi">🛡️</span> 포인트 예치 시스템으로 노쇼 방지 구조화</div>
-        </div>
-        <div class="tags">
-          <span class="tag">Java 17</span>
-          <span class="tag">Spring Boot</span>
-          <span class="tag">Redis</span>
-          <span class="tag">Docker</span>
-          <span class="tag">MySQL</span>
-        </div>
-        <div class="card-footer">
-          <span class="card-link">
-            GitHub 보기
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
-          </span>
-          <div class="card-arrow">
-            <svg viewBox="0 0 24 24"><path d="M7 17L17 7M17 7H7M17 7v10" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          </div>
-        </div>
-      </a>
-      
-      <!-- Card 2 -->
-      <a class="card reveal" href="https://github.com/Allday-Project/Allday-Project-Commerce-Backend" target="_blank" rel="noopener">
-        <div class="card-header">
-          <div class="card-icon">🎶</div>
-          <div class="card-head-text">
-            <div class="card-org">Allday-Project</div>
-            <div class="card-title">Allday Commerce Backend</div>
-          </div>
-        </div>
-        <div class="card-divider"></div>
-        <p class="card-desc">
-          굿즈·앨범·이벤트 티켓을 판매하는 커머스 플랫폼 백엔드
-        </p>
-        <div class="card-features">
-          <div class="feat-item"><span class="fi">🎁</span> 굿즈 / 앨범 / 이벤트 티켓 다중 카테고리 상품 관리</div>
-          <div class="feat-item"><span class="fi">📦</span> 주문·결제·배송 흐름 처리</div>
-          <div class="feat-item"><span class="fi">🌱</span> Spring Boot 기반 RESTful API 서버</div>
-        </div>
-        <div class="tags">
-          <span class="tag">Java 21</span>
-          <span class="tag">Spring Boot</span>
-          <span class="tag">커머스</span>
-          <span class="tag">이벤트 티켓</span>
-        </div>
-        <div class="card-footer">
-          <span class="card-link">
-            GitHub 보기
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
-          </span>
-          <div class="card-arrow">
-            <svg viewBox="0 0 24 24"><path d="M7 17L17 7M17 7H7M17 7v10" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          </div>
-        </div>
-      </a>
-
-            <!-- Card 1 -->
-      <a class="card reveal" href="https://github.com/TeamA3S/A3S-project" target="_blank" rel="noopener">
-        <div class="card-header">
-          <div class="card-icon">🛒</div>
-          <div class="card-head-text">
-            <div class="card-org">TeamA3S</div>
-            <div class="card-title">A3S Hub</div>
-          </div>
-        </div>
-        <div class="card-divider"></div>
-        <p class="card-desc">
-          커머스 결제 & 정기구독 백엔드 시스템 — 정책 설계부터 구현까지
-        </p>
-        <div class="card-features">
-          <div class="feat-item"><span class="fi">📐</span> 멤버십 등급 정책 설계 (NORMAL·VIP·VVIP 포인트 적립률)</div>
-          <div class="feat-item"><span class="fi">🔄</span> 구독 플로우 전체 설계 — 결제 → 구독 생성 → 자동 갱신</div>
-          <div class="feat-item"><span class="fi">🔐</span> JWT 이중 토큰 + RTR 보안, 동시성 제어</div>
-          <div class="feat-item"><span class="fi">🚀</span> GitHub Actions CI/CD + AWS EC2 배포</div>
-        </div>
-        <div class="tags">
-          <span class="tag">Java 17</span>
-          <span class="tag">Spring Boot</span>
-          <span class="tag">JWT</span>
-          <span class="tag">Docker</span>
-          <span class="tag">AWS EC2</span>
-          <span class="tag">MySQL</span>
-        </div>
-        <div class="card-footer">
-          <span class="card-link">
-            GitHub 보기
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
-          </span>
-          <div class="card-arrow">
-            <svg viewBox="0 0 24 24"><path d="M7 17L17 7M17 7H7M17 7v10" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          </div>
-        </div>
-      </a>
-
-    </div>
-  </section>
-
-  <!-- SKILLS -->
-  <section id="skills">
-    <div class="sec-head reveal">
-      <span class="sec-label">✦ Stack</span>
-      <h2 class="sec-title">기술 스택</h2>
-    </div>
-    <div class="skills-inner">
-      <div class="skills-grid">
-        <div class="skill-group reveal">
-          <div class="skill-group-label">☕ Language & Framework</div>
-          <div class="skill-pills">
-            <span class="skill-pill">Java</span>
-            <span class="skill-pill">Spring Boot</span>
-            <span class="skill-pill">Spring Security</span>
-            <span class="skill-pill">JPA / Hibernate</span>
-          </div>
-        </div>
-        <div class="skill-group reveal">
-          <div class="skill-group-label">💾 Database & Messaging</div>
-          <div class="skill-pills">
-            <span class="skill-pill">MySQL</span>
-            <span class="skill-pill">Redis</span>
-            <span class="skill-pill">H2</span>
-          </div>
-        </div>
-        <div class="skill-group reveal">
-          <div class="skill-group-label">🐳 Infra & DevOps</div>
-          <div class="skill-pills">
-            <span class="skill-pill">Docker</span>
-            <span class="skill-pill">AWS EC2</span>
-            <span class="skill-pill">GitHub Actions</span>
-            <span class="skill-pill">Blue/Green 배포</span>
-          </div>
+        <div class="stat-list reveal">
+          <div class="stat"><b>3년 1개월</b><span>설계 실무 (2020.12 ~ 2023.12)</span></div>
+          <div class="stat"><b>3개월</b><span>QA 인턴 · 테스트 케이스 기반 검증</span></div>
+          <div class="stat"><b>5개</b><span>부트캠프 팀 프로젝트 (개인 과제 9개)</span></div>
+          <div class="stat"><b>CS</b><span>광운대학교 컴퓨터공학과</span></div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- ABOUT -->
-  <section id="about">
-    <div class="sec-head reveal">
-      <span class="sec-label">✦ About</span>
-      <h2 class="sec-title">소개</h2>
-    </div>
-    <div class="about-inner reveal">
-      <div class="about-left">
-        <div class="avatar">🌿</div>
-        <div class="about-name">문혜린</div>
-        <div class="about-role">BACKEND DEVELOPER</div>
-      </div>
-      <div class="about-right">
-        <p class="about-intro">
-          Java와 Spring Boot를 중심으로 백엔드 개발을 공부하고 있습니다.
-          커머스 결제, 구독, 실시간 매칭 등 다양한 도메인의 팀 프로젝트를 통해
-          실제 서비스를 설계하고 구현하는 경험을 쌓아왔습니다.
-        </p>
-        <div class="about-items">
-          <div class="about-item"><span class="ai">📌</span> 팀 협업과 코드 리뷰를 통해 성장하는 개발자</div>
-          <div class="about-item"><span class="ai">💡</span> 문제를 구조적으로 분석하고 해결하는 것을 좋아함</div>
-          <div class="about-item"><span class="ai">🛠️</span> 실제 운영 가능한 서비스를 목표로 개발</div>
-        </div>
-        <a class="gh-link" href="https://github.com/munhyerin22" target="_blank" rel="noopener">
-          <svg viewBox="0 0 24 24"><path d="M12 2C6.477 2 2 6.484 2 12.021c0 4.428 2.865 8.185 6.839 9.504.5.092.682-.217.682-.482 0-.237-.009-.868-.013-1.703-2.782.605-3.369-1.342-3.369-1.342-.454-1.154-1.11-1.462-1.11-1.462-.908-.62.069-.608.069-.608 1.003.07 1.531 1.03 1.531 1.03.892 1.529 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.11-4.555-4.943 0-1.091.39-1.984 1.029-2.683-.103-.253-.446-1.27.098-2.647 0 0 .84-.269 2.75 1.025A9.578 9.578 0 0112 6.836c.85.004 1.705.115 2.504.337 1.909-1.294 2.747-1.025 2.747-1.025.546 1.377.202 2.394.1 2.647.64.699 1.028 1.592 1.028 2.683 0 3.842-2.339 4.687-4.566 4.935.359.309.678.919.678 1.852 0 1.336-.012 2.415-.012 2.743 0 .267.18.578.688.48C19.138 20.203 22 16.447 22 12.021 22 6.484 17.522 2 12 2z"/></svg>
-          github.com/munhyerin22
-        </a>
+  <!-- 3. CORE COMPETENCIES -->
+  <section class="block alt" id="competencies">
+    <div class="wrap">
+      <p class="label reveal">Core Competencies</p>
+      <h2 class="title reveal">핵심 역량</h2>
+      <div class="comp-grid">
+        <article class="comp reveal">
+          <span class="no">01</span>
+          <h3>설계 및 문서 관리</h3>
+          <p>도면과 서류를 정확하게 만들고, 끝까지 관리합니다.</p>
+          <ul>
+            <li>AutoCAD 도면 작성 및 수정, 현장 실측 데이터 기반 도면 작업</li>
+            <li>견적 및 설계 내역 관리</li>
+            <li>착수·입찰·준공 서류 관리</li>
+            <li>개발 프로젝트에서는 정책 기획과 README 문서 작성 담당</li>
+          </ul>
+        </article>
+        <article class="comp reveal">
+          <span class="no">02</span>
+          <h3>문제 분석 및 검증</h3>
+          <p>어긋난 지점을 찾고, 재현 가능한 형태로 기록합니다.</p>
+          <ul>
+            <li>도면·내역·서류의 정합성 확인</li>
+            <li>도면과 실제 현장의 차이 확인 및 수정</li>
+            <li>QA 인턴: 테스트 케이스 기반 기능 검증, 오류·이슈 확인</li>
+            <li>원인과 재현 절차 문서화</li>
+          </ul>
+        </article>
+        <article class="comp reveal">
+          <span class="no">03</span>
+          <h3>IT 시스템 이해 및 기획</h3>
+          <p>구현 과정을 직접 경험한 사람의 시선으로 기능과 정책을 바라봅니다.</p>
+          <ul>
+            <li>컴퓨터공학 전공, 백엔드 팀 프로젝트 5개와 개인 과제 9개</li>
+            <li>요구사항 분석, 정책 기획, 기능 구현, 배포까지 개발 흐름 경험</li>
+            <li>현장·협력사·발주처, QA 유관 부서와 일정·이슈를 조율한 경험</li>
+          </ul>
+        </article>
+        <article class="comp reveal">
+          <span class="no">04</span>
+          <h3>업무 효율화 및 AI 활용에 대한 관심</h3>
+          <p>업무 중 발견한 비효율을 직접 해결하는 일에 흥미가 있습니다.</p>
+          <ul>
+            <li>반복적인 서류 작성, 데이터 정리, 검증 업무의 자동화에 관심</li>
+            <li>AI 코딩 도구를 활용한 업무 개선 방법을 학습하고, 장기적인 경쟁력으로 발전시키고자 함</li>
+          </ul>
+        </article>
       </div>
     </div>
   </section>
 
-  <footer>© 2025 Hyerin Mun · Built with GitHub Pages 🌿</footer>
+  <!-- 4. PROJECTS -->
+  <section class="block" id="projects">
+    <div class="wrap">
+      <p class="label reveal">Projects</p>
+      <h2 class="title reveal">프로젝트</h2>
+      <p class="reveal" style="color:var(--light);font-size:0.9rem;margin:-1.4rem 0 2rem;">
+        스파르타클럽 백엔드 트레이닝 과정의 팀 프로젝트 5개 중 3개를 소개합니다. <span class="who team">팀</span>은 팀 전체의 내용, <span class="who">개인</span>은 제가 직접 담당한 내용입니다.
+      </p>
+
+      <div class="projects">
+
+        <!-- A3S Hub -->
+        <article class="project reveal">
+          <div class="proj-head">
+            <div>
+              <p class="proj-org">TeamA3S</p>
+              <h3>A3S Hub — 커머스 결제 &amp; 구독 백엔드</h3>
+            </div>
+            <ul class="meta"><li>팀 프로젝트</li><li>5명</li><li>1개월</li></ul>
+          </div>
+          <dl class="spec">
+            <div class="row">
+              <dt>프로젝트 개요</dt>
+              <dd><span class="who team">팀</span>Spring Boot 기반 커머스 결제·구독 백엔드. 결제, 구독, 포인트, 멤버십 기능을 구현한 학습 목적의 팀 프로젝트입니다.</dd>
+            </div>
+            <div class="row">
+              <dt>배경 · 목표</dt>
+              <dd><span class="who team">팀</span>실제 커머스 서비스에 필요한 결제·구독·포인트·멤버십 기능을 설계하고 구현해 보는 것을 목표로 했습니다.</dd>
+            </div>
+            <div class="row">
+              <dt>주요 기능</dt>
+              <dd>
+                <ul>
+                  <li>일반결제와 빌링키 기반 정기결제</li>
+                  <li>멤버십 등급(NORMAL·VIP·VVIP)별 포인트 적립, 포인트 FIFO 차감·1년 만료</li>
+                  <li>빌링키 발급 → 구독 생성 → 자동 정기결제 흐름</li>
+                </ul>
+              </dd>
+            </div>
+            <div class="row mine">
+              <dt>내 담당</dt>
+              <dd>
+                <span class="who">개인</span><b>전반적인 정책 기획 및 문서 작성</b>
+                <ul>
+                  <li>프로젝트 README 작성</li>
+                  <li>결제·구독·포인트·멤버십 기능의 흐름과 정책 설계 및 문서 작성</li>
+                </ul>
+              </dd>
+            </div>
+            <div class="row">
+              <dt>기술 스택</dt>
+              <dd>
+                <ul class="tags"><li>Java 17</li><li>Spring Boot</li><li>JWT</li><li>MySQL</li><li>Docker</li><li>AWS EC2</li></ul>
+              </dd>
+            </div>
+            <div class="row">
+              <dt>구현 · 협업</dt>
+              <dd>5명이 약 1개월간 진행했습니다. 정책과 기능 흐름을 문서로 정리해 팀과 공유하며 협업했습니다.</dd>
+            </div>
+            <div class="row">
+              <dt>결과</dt>
+              <dd><span class="who team">팀</span>README 기준 주요 도메인 100개 이상의 테스트 케이스를 구성했습니다.</dd>
+            </div>
+          </dl>
+          <div class="proj-foot"><a class="proj-link" href="https://github.com/TeamA3S/A3S-project" target="_blank" rel="noopener">GitHub에서 보기 ↗</a></div>
+        </article>
+
+        <!-- Allday -->
+        <article class="project reveal">
+          <div class="proj-head">
+            <div>
+              <p class="proj-org">Allday-Project</p>
+              <h3>Allday Project — 굿즈·앨범·티켓 커머스 백엔드</h3>
+            </div>
+            <ul class="meta"><li>팀 프로젝트</li><li>4명</li><li>2026.04.08 ~ 04.28</li></ul>
+          </div>
+          <dl class="spec">
+            <div class="row">
+              <dt>프로젝트 개요</dt>
+              <dd><span class="who team">팀</span>아티스트의 공식 굿즈·앨범·이벤트 티켓을 판매하는 커머스 플랫폼의 백엔드 서버입니다.</dd>
+            </div>
+            <div class="row">
+              <dt>배경 · 목표</dt>
+              <dd><span class="who team">팀</span>실제 상품을 결제하고 다양한 락을 통해 동시성 이슈를 해결하는 것을 목표로 했습니다. 이벤트 티켓 선착순 판매처럼 요청이 순간적으로 몰리는 상황에서 데이터 정합성이 깨지는 문제를 다뤘습니다.</dd>
+            </div>
+            <div class="row mine">
+              <dt>내 담당</dt>
+              <dd>
+                <span class="who">개인</span><b>사용자·장바구니 도메인 개발, 회의록·SA 문서·API 명세서·ERD 작성, 인덱싱</b>
+                <ul>
+                  <li>사용자: 마이페이지 조회, 내 정보 수정, 비밀번호 변경</li>
+                  <li>장바구니: 상품 추가, 전체 조회, 수량 변경, 개별 삭제, 비우기</li>
+                  <li>상품 5만 건 더미 데이터 자동 생성 및 인덱스 적용</li>
+                  <li>회의록, SA 문서, API 명세서, ERD, README 작성</li>
+                </ul>
+              </dd>
+            </div>
+            <div class="row">
+              <dt>기술 스택</dt>
+              <dd>
+                <ul class="tags"><li>Java</li><li>Spring Boot</li><li>JPA</li><li>QueryDSL</li><li>MySQL</li></ul>
+              </dd>
+            </div>
+            <div class="row">
+              <dt>구현 · 협업</dt>
+              <dd>4명이 약 3주간(2026.04.08 ~ 04.28) 진행했습니다. 기능마다 이슈와 브랜치를 만들고 Pull Request로 반영했으며, AI 코드리뷰에서 지적된 내용을 수정에 반영했습니다. 회의록과 설계 문서(SA 문서, API 명세서, ERD)를 작성해 팀의 논의와 설계 내용을 기록했습니다.</dd>
+            </div>
+            <div class="row">
+              <dt>결과</dt>
+              <dd>
+                <p><span class="who team">팀</span>이벤트 티켓 동시 주문 테스트에서 Redisson 분산락(Blocking + Watchdog) 방식을 최종 선택해 재고 100개를 모두 소진했고, 상품 검색 캐싱으로 평균 응답 시간을 91.54ms에서 9.29ms로 줄였습니다. (README 기록)</p>
+                <p style="margin-top:0.4rem"><span class="who">개인</span>담당한 사용자·장바구니 기능을 Pull Request 단위로 develop 브랜치에 반영했습니다.</p>
+              </dd>
+            </div>
+          </dl>
+          <div class="proj-foot"><a class="proj-link" href="https://github.com/Allday-Project/Allday-Project-Commerce-Backend" target="_blank" rel="noopener">GitHub에서 보기 ↗</a></div>
+        </article>
+
+        <!-- 한끼팟 -->
+        <article class="project reveal">
+          <div class="proj-head">
+            <div>
+              <p class="proj-org">Team3-Final-Project-SNS</p>
+              <h3>한끼팟 — 대학생 식사 매칭 플랫폼</h3>
+            </div>
+            <ul class="meta"><li>팀 프로젝트</li><li>5명</li><li>1개월</li></ul>
+          </div>
+          <dl class="spec">
+            <div class="row">
+              <dt>프로젝트 개요</dt>
+              <dd><span class="who team">팀</span>"혼밥은 줄이고, 연결은 늘리다." 같은 대학 학생들이 식사 약속을 매칭받고 안전하게 만나는 플랫폼입니다.</dd>
+            </div>
+            <div class="row">
+              <dt>해결하려는 문제</dt>
+              <dd><span class="who team">팀</span>글을 올리고 댓글을 기다리고 메신저 방을 새로 만들다 약속이 흐지부지되는 과정을, 하나의 서비스 흐름으로 연결합니다.</dd>
+            </div>
+            <div class="row">
+              <dt>주요 기능</dt>
+              <dd>
+                <ul>
+                  <li>학교 이메일 인증 기반의 폐쇄형 커뮤니티</li>
+                  <li>선착순 매칭과 실시간 채팅</li>
+                  <li>만남 인증과 포인트 예치를 통한 노쇼 방지</li>
+                </ul>
+              </dd>
+            </div>
+            <div class="row mine">
+              <dt>내 담당</dt>
+              <dd>
+                <span class="who">개인</span><b>인증/인가, 유저, 고객문의, 약관, CI/CD, 배포</b>
+                <ul>
+                  <li>인증: 멀티 디바이스 로그인 지원(기기별 토큰 관리)과 테스트 코드, 이메일 OTP 재발송·시도 횟수 제한, 정지 계정의 접근 범위 제한</li>
+                  <li>고객문의: 관리자 확인 시 처리 상태 변경, 이벤트 방식으로 순환 참조 해결, FAQ 작성</li>
+                  <li>배포: GitHub Actions 기반 CI/CD, Docker Compose 로컬·운영 환경 분리, Blue/Green 무중단 배포 스크립트, DB를 RDS로 전환</li>
+                </ul>
+              </dd>
+            </div>
+            <div class="row">
+              <dt>기술 스택</dt>
+              <dd>
+                <ul class="tags"><li>Java 17</li><li>Spring Boot</li><li>Spring Security</li><li>Redis</li><li>MySQL</li><li>Docker</li><li>GitHub Actions</li><li>AWS EC2 · RDS</li></ul>
+              </dd>
+            </div>
+            <div class="row">
+              <dt>구현 · 협업</dt>
+              <dd>5명이 약 1개월간 도메인을 나누어 진행했고, 이슈와 Pull Request 단위로 작업을 반영했습니다. main 브랜치 병합 시 자동 배포, dev 브랜치는 수동 배포로 운영 기준을 나누었습니다.</dd>
+            </div>
+            <div class="row">
+              <dt>결과</dt>
+              <dd>
+                <p><span class="who team">팀</span>동시 100명이 신청하는 테스트에서 정확히 1명만 매칭에 성공하는 것을 확인했습니다. (README 기록)</p>
+                <p style="margin-top:0.4rem"><span class="who">개인</span>main 병합 시 자동 배포되는 CI/CD와 Blue/Green 무중단 배포 흐름을 구성했습니다.</p>
+              </dd>
+            </div>
+          </dl>
+          <div class="proj-foot"><a class="proj-link" href="https://github.com/Team3-Final-Project-SNS/Final-project" target="_blank" rel="noopener">GitHub에서 보기 ↗</a></div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. EXPERIENCE -->
+  <section class="block alt" id="experience">
+    <div class="wrap">
+      <p class="label reveal">Experience</p>
+      <h2 class="title reveal">경력 및 학습</h2>
+      <div class="exp-cols">
+
+        <div class="exp-col reveal">
+          <h3>Work</h3>
+          <ol class="timeline">
+            <li class="tl">
+              <span class="when">2020.12 ~ 2023.12 · 3년 1개월</span>
+              <h4>설계연구팀</h4>
+              <p class="org">회사명 비공개</p>
+              <ul>
+                <li>AutoCAD 도면 작성 및 수정, 현장 실측 데이터 기반 도면 작업</li>
+                <li>견적 및 설계 내역 관리, 착수·입찰·준공 서류 관리</li>
+                <li>현장·협력사·발주처와 일정 조율</li>
+                <li>도면과 실제 현장의 차이 확인 및 수정</li>
+                <li>약 20여개 프로젝트 참여 (프로젝트마다 참여 단계는 상이)</li>
+              </ul>
+              <p class="gain"><b>얻은 역량</b> 서류와 도면의 정합성을 끝까지 확인하는 습관, 여러 이해관계자 사이의 조율</p>
+            </li>
+            <li class="tl">
+              <span class="when">2026.07 중순 ~ 2026.10 중순 · 3개월</span>
+              <h4>QA 인턴</h4>
+              <p class="org">회사명 비공개</p>
+              <ul>
+                <li>테스트 케이스 기반 기능 검증</li>
+                <li>오류 및 이슈 확인</li>
+                <li>이슈 발생 원인과 재현 절차 문서화</li>
+                <li>유관 부서와 이슈 공유 및 조율</li>
+              </ul>
+              <p class="gain"><b>얻은 역량</b> 오류를 재현 가능한 형태로 기록하고 공유하는 방법</p>
+            </li>
+          </ol>
+        </div>
+
+        <div class="exp-col reveal">
+          <h3>Education &amp; Bootcamp</h3>
+          <ol class="timeline">
+            <li class="tl">
+              <span class="when">2024년 입학 · 2027.02 졸업 예정</span>
+              <h4>광운대학교 컴퓨터공학과</h4>
+              <p class="org">컴퓨터공학 전공</p>
+              <p class="gain"><b>얻은 역량</b> IT 시스템을 구조 단위로 이해하는 기반</p>
+            </li>
+            <li class="tl">
+              <span class="when">2025.12 ~ 2026.6</span>
+              <h4>백엔드 트레이닝 과정</h4>
+              <p class="org">스파르타클럽</p>
+              <ul>
+                <li>팀 프로젝트 5개 (A3S Hub, Allday-Project, 한끼팟 외 2)</li>
+                <li>개인 과제 9개</li>
+                <li>서비스 요구사항 분석, 기능 구현, 시스템 구조 이해</li>
+                <li>개발 및 QA 프로세스 경험</li>
+              </ul>
+              <p class="gain"><b>얻은 역량</b> 요구사항에서 구현·배포까지 이어지는 개발 흐름을 팀으로 경험</p>
+            </li>
+          </ol>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. SKILLS -->
+  <section class="block" id="skills">
+    <div class="wrap">
+      <p class="label reveal">Skills</p>
+      <h2 class="title reveal">기술 및 도구</h2>
+      <div class="skill-grid">
+        <div class="skill-box reveal">
+          <h3>개발 기술</h3>
+          <ul class="pills"><li>Java</li><li>Spring Boot</li><li>Spring Security</li><li>JPA / Hibernate</li><li>QueryDSL</li></ul>
+        </div>
+        <div class="skill-box reveal">
+          <h3>데이터베이스 및 시스템</h3>
+          <ul class="pills"><li>MySQL</li><li>Redis</li><li>Docker</li><li>AWS EC2 · RDS</li><li>GitHub Actions</li></ul>
+        </div>
+        <div class="skill-box reveal">
+          <h3>협업 및 문서화 도구</h3>
+          <ul class="pills"><li>Notion</li><li>Slack</li><li>GitHub</li><li>ZEP</li><li>Miro</li><li>ERDCloud</li><li>Swagger</li></ul>
+        </div>
+        <div class="skill-box reveal">
+          <h3>설계 Tool</h3>
+          <ul class="pills"><li>AutoCAD</li><li>SketchUp</li></ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. CONTACT -->
+  <section class="block" id="contact" style="padding-top:0">
+    <div class="wrap">
+      <div class="contact-box reveal">
+        <p class="label">Contact</p>
+        <h2 class="title">함께 이야기 나누고 싶습니다</h2>
+        <p>채용 및 협업 문의는 이메일로 편하게 연락 주세요.</p>
+        <div class="btns">
+          <a class="btn btn-primary" href="mailto:dalsun_rin@naver.com">dalsun_rin@naver.com</a>
+          <a class="btn btn-ghost" href="https://github.com/munhyerin22" target="_blank" rel="noopener">github.com/munhyerin22</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>© 2026 Hyerin Mun</footer>
 
   <script>
-    const io = new IntersectionObserver(
-      entries => entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('on'); }),
-      { threshold: 0.08 }
-    );
-    document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+    (function () {
+      var els = document.querySelectorAll('.reveal');
+      if (!('IntersectionObserver' in window)) {
+        els.forEach(function (el) { el.classList.add('on'); });
+        return;
+      }
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+          if (e.isIntersecting) { e.target.classList.add('on'); io.unobserve(e.target); }
+        });
+      }, { threshold: 0.06 });
+      els.forEach(function (el) { io.observe(el); });
+    })();
   </script>
 
 </body>
